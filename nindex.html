@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Chaldea | Prueba de Subdominio</title>
+  <style>
+    :root {
+      --bg-deep: #060914;
+      --bg-panel: #0f172a;
+      --chaldea-blue: #0ea5e9;
+      --chaldea-glow: rgba(14, 165, 233, 0.35);
+      --gold: #fbbf24;
+      --silver: #cbd5e1;
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #102347 0%, var(--bg-deep) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .terminal-card {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--chaldea-blue);
+      box-shadow: 0 0 30px var(--chaldea-glow), inset 0 0 15px rgba(14, 165, 233, 0.1);
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--chaldea-blue);
+    }
+
+    .sq-counter {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: var(--gold);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      margin-bottom: 1.4rem;
+      line-height: 1.5;
+    }
+
+    .node-info {
+      background: #080d1c;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--chaldea-blue);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.88rem;
+    }
+
+    .node-info div {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--chaldea-blue);
+      font-weight: 600;
+    }
+
+    .summon-stage {
+      background: linear-gradient(180deg, #091124 0%, #0d1936 100%);
+      border: 1px dashed #334155;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .magic-ring {
+      width: 48px;
+      height: 48px;
+      border: 2px solid var(--chaldea-blue);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin-bottom: 0.75rem;
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .rarity {
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.3rem;
+      font-weight: 700;
+    }
+
+    .servant-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .servant-class {
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-summon {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101d;
+    }
+
+    .btn-refill {
+      background: #1e293b;
+      color: var(--text-main);
+      border: 1px solid #334155;
+      flex: 0.55;
+    }
+  </style>
+</head>
+<body>
+  <main class="terminal-card">
+    <div class="top-bar">
+      <span>CHALDEA // SISTEMA SHEBA</span>
+      <span class="sq-counter" id="sq-display">Saint Quartz: 30</span>
+    </div>
+
+    <h1>Leyline Conectada</h1>
+    <p class="subtitle">
+      Enlace de invocación verificado. Este nodo pertenece a la prueba temática de <strong>Fate/Grand Order</strong>.
+    </p>
+
+    <div class="node-info">
+      <div>
+        <span>Dominio / Nodo:</span>
+        <span class="mono" id="host-label">Detectando...</span>
+      </div>
+      <div>
+        <span>Estado del Sello:</span>
+        <span class="mono" id="proto-label">Verificando...</span>
+      </div>
+    </div>
+
+    <section class="summon-stage" id="stage">
+      <div class="magic-ring"></div>
+      <div class="servant-class">Círculo de Invocación Listo (Costo: 3 SQ)</div>
+    </section>
+
+    <div class="actions">
+      <button class="btn-summon" id="summon-btn" type="button">Invocar x1 (3 SQ)</button>
+      <button class="btn-refill" id="refill-btn" type="button">+30 SQ</button>
+    </div>
+  </main>
+
+  <script>
+    const hostLabel = document.getElementById("host-label");
+    const protoLabel = document.getElementById("proto-label");
+    const sqDisplay = document.getElementById("sq-display");
+    const stage = document.getElementById("stage");
+    const summonBtn = document.getElementById("summon-btn");
+    const refillBtn = document.getElementById("refill-btn");
+
+    hostLabel.textContent = window.location.hostname || "Entorno Local";
+    protoLabel.textContent = window.location.protocol === "https:" ? "HTTPS Asegurado" : "HTTP Local";
+
+    let quartz = 30;
+
+    const pool = [
+      { stars: "★★★★★", name: "Morgan (Reina del Invierno)", type: "Servant • Berserker", color: "#fbbf24" },
+      { stars: "★★★★★", name: "Artoria Caster", type: "Servant • Caster", color: "#fbbf24" },
+      { stars: "★★★★★", name: "Oberon", type: "Servant • Pretender", color: "#fbbf24" },
+      { stars: "★★★★☆", name: "Baobhan Sith", type: "Servant • Archer", color: "#eab308" },
+      { stars: "★★★★☆", name: "Barghest", type: "Servant • Saber", color: "#eab308" },
+      { stars: "★★★★☆", name: "Mélusine", type: "Servant • Lancer", color: "#eab308" },
+      { stars: "★★★☆☆", name: "Tofu Mapo Picante", type: "Craft Essence • 3★", color: "#94a3b8" },
+      { stars: "★★★☆☆", name: "Llaves Negras", type: "Craft Essence • 3★", color: "#94a3b8" }
+    ];
+
+    function updateQuartz() {
+      sqDisplay.textContent = `Saint Quartz: ${quartz}`;
+    }
+
+    summonBtn.addEventListener("click", () => {
+      if (quartz < 3) {
+        stage.innerHTML = `<div class="servant-class" style="color:#f87171;">Saint Quartz insuficientes. Presiona "+30 SQ".</div>`;
+        return;
+      }
+
+      quartz -= 3;
+      updateQuartz();
+
+      const index = Math.floor(Math.random() * pool.length);
+      const pull = pool[index];
+
+      stage.innerHTML = `
+        <div class="rarity" style="color:${pull.color};">${pull.stars}</div>
+        <div class="servant-name" style="color:${pull.color};">${pull.name}</div>
+        <div class="servant-class">${pull.type}</div>
+      `;
+    });
+
+    refillBtn.addEventListener("click", () => {
+      quartz += 30;
+      updateQuartz();
+    });
+  </script>
+</body>
+</html>
